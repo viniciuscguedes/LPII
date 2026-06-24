@@ -7,7 +7,6 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // Se já está autenticado, redireciona para a listagem principal
   React.useEffect(() => {
     if (isAuthenticated()) {
       navigate('/listagem-times', { replace: true });

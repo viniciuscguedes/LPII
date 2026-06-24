@@ -6,9 +6,8 @@ import { isAuthenticated, isAdmin, logout } from '../auth';
 import { useLocation, Link } from 'react-router-dom';
 
 function Navbar() {
-  const location = useLocation(); // Força o componente a re-renderizar quando a rota muda
+  const location = useLocation();
 
-  // Não exibe a navbar se o usuário não está autenticado (tela de login)
   if (!isAuthenticated()) {
     return null;
   }

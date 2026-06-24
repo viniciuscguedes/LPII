@@ -3,11 +3,9 @@ import React from 'react';
 import { Route, Routes, BrowserRouter, Navigate } from 'react-router-dom';
 import { ProtectedRoute, AdminRoute } from './components/ProtectedRoute';
 
-// ── Login & Acesso Negado ──────────────────────────────────────────────────
 import Login from './views/login/login.jsx';
 import AcessoNegado from './views/acesso-negado.jsx';
 
-// ── Listagens ──────────────────────────────────────────────────────────────
 import ListagemUsuarios from './views/listagem/listagem-usuarios';
 import ListagemCompeticao from './views/listagem/listagem-competicao';
 import ListagemJogador from './views/listagem/listagem-jogador';
@@ -19,7 +17,6 @@ import ListagemCompeticoesPorTime from './views/listagem/listagem-competicoes-po
 import ListagemEstatisticasJogador from './views/listagem/listagem-estatisticas-jogador';
 import ListagemEstatisticasTime from './views/listagem/listagem-estatisticas-time';
 
-// ── Cadastros ──────────────────────────────────────────────────────────────
 import CadastroTecnico from './views/cadastro/cadastro-tecnico';
 import CadastroTime from './views/cadastro/cadastro-time';
 import CadastroUsuario from './views/cadastro/cadastro-usuario';
@@ -35,15 +32,12 @@ function Rotas() {
     <BrowserRouter>
       <Navbar />
       <Routes>
-        {/* ── Rotas Públicas ──────────────────────────────────────────── */}
         <Route path="/login" element={<Login />} />
         <Route path="/acesso-negado" element={<AcessoNegado />} />
 
-        {/* ── Rota raiz → redireciona para /login ─────────────────────── */}
         <Route path="/" element={<Navigate to="/login" replace />} />
 
-        {/* ── Listagens (USER + ADMIN) ────────────────────────────────── */}
-        {/* OBS: listagem-usuarios é SOMENTE ADMIN */}
+
         <Route
           path="/listagem-usuarios"
           element={
@@ -125,7 +119,6 @@ function Rotas() {
           }
         />
 
-        {/* ── Cadastros (SOMENTE ADMIN) ───────────────────────────────── */}
         <Route
           path="/cadastro-tecnico/:idParam?"
           element={
@@ -191,7 +184,6 @@ function Rotas() {
           }
         />
 
-        {/* ── Qualquer rota desconhecida → login ──────────────────────── */}
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
